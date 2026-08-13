@@ -101,115 +101,116 @@ export const REPORT_PAGES = [
     page: 1,
     title: 'Executive Summary',
     content: `### Executive Insight: Own the Relationship, Not Just the Transaction
-AstroLive is currently optimized for the 15-minute consultation transaction. Users download the app, browse astrologers, complete a paid chat or call, and the relationship terminates. Value evaporates instantly.
-Our winning proposal, **AstroPath**, introduces a Post-Consultation Journey Layer that transforms every human consultation into a 30-day personalized life guidance path. By bridging human expertise with continuous AI-driven micro-engagements, planetary transit nudges, and social sharing, AstroPath elevates AstroLive from a transactional marketplace to a lifelong spiritual companion.`
+AstroLive excels at acquiring users and delivering real-time 15-minute consultations. However, our teardown identified a post-consultation continuity gap: once the paid session ends, value delivery terminates abruptly.
+Our proposed solution, **AstroPath**, introduces a Post-Consultation Journey Layer that transforms every human consultation into a 30-day personalized life guidance path. By bridging human expertise with continuous AI-driven micro-engagements, planetary transit nudges, and social sharing, AstroPath elevates AstroLive from an episodic transaction platform to a long-term spiritual companion.`
   },
   {
     page: 2,
     title: 'AstroLive Forensic Teardown',
     content: `### Stage-by-Stage Forensic Breakdown
-Through rigorous product testing and review analysis across Apple App Store and Google Play, we mapped the complete user journey:
-1. **Acquisition:** Driven by Instagram Reels and search ads. High customer acquisition cost (CAC) due to lack of differentiating product features.
-2. **Onboarding:** Collects birth details (DOB, time, place) and offers a free 1st consultation. Fails to capture user intent or specific life concerns (e.g., career, relationships).
-3. **Astrologer Discovery:** Relies entirely on star ratings and price per minute. Users experience decision fatigue ("Who is right for my problem?").
-4. **Consultation:** Timer-based paid chat (₹10/min) creates financial anxiety. Advice is often generalized.
-5. **Post-Consultation (The Leak):** The chat ends abruptly. No summary, no follow-up, no continuity. This is AstroLive's greatest revenue and retention leak.`
+Through product analysis and public listing reviews across Apple App Store and Google Play, we mapped the complete user journey:
+1. **Acquisition:** Driven by social media and search ads. Opportunity exists to build viral growth mechanisms directly inside the core product.
+2. **Onboarding:** Collects birth details (DOB, time, place) and offers a free 1st consultation. Opportunity to capture user intent and primary life concern (career, love, health) upon entry.
+3. **Astrologer Discovery:** Relies on star ratings and per-minute pricing. Structured concern-based matching reduces decision friction.
+4. **Consultation:** Real-time audio/video & chat consultation. Timer-based model can cause session anxiety if guidance lacks immediate post-call action steps.
+5. **Post-Consultation Continuity Gap:** The primary focus currently ends at chat completion. AstroPath builds a structured memory & outcome tracking layer to maintain post-call value.`
   },
   {
     page: 3,
     title: 'The Core Gap & Opportunity',
     content: `### Why Post-Consultation Value Matters
-Compare human-led professional services:
+Compare human-led professional advice services:
 - **Doctor visit:** Prescription + Follow-up appointment + Medical history tracking.
-- **Therapist:** Session notes + Ongoing treatment plan + Homework between sessions.
-- **AstroLive consultation:** Chat ends. Absolute silence.
+- **Therapist:** Session notes + Ongoing treatment plan + Reflection exercises between sessions.
+- **AstroLive consultation:** Chat completes, post-call guidance tracking is uncaptured.
 
-Users consult astrologers during acute life transitions (job switches, relationship uncertainty, health anxiety). These events evolve over weeks, not 15 minutes. AstroPath bridges this gap by creating an automated continuity layer that feeds data back to both the user and the human astrologer.`
+Users consult astrologers during acute life transitions (job switches, relationship uncertainty, health anxiety). These events evolve over weeks, not 15 minutes. AstroPath bridges this gap by creating an automated continuity layer that feeds progress data back to both the user and the human astrologer.`
   },
   {
     page: 4,
     title: 'Market Opportunity & Unit Economics',
-    content: `### Scaling the Indian Astrology Market ($1.8B by 2030)
-- **Market Size:** The Indian online astrology market is projected to reach $1.8B by 2030 growing at a 49% CAGR.
-- **Current AstroLive Model:** Episodic wallet recharges. ARPU is capped by consultation frequency.
-- **AstroPath Subscription & LTV Model:**
+    content: `### Scaling the Indian Online Astrology Market (~$163M in 2024 to ~$1.8B by 2030)
+- **Market Scale:** Industry benchmarks estimate the Indian online astrology market at ~$163M in 2024, projected to reach ~$1.8B by 2030 (49% CAGR).
+- **Current AstroLive Model:** Episodic wallet recharges. ARPU is bound by one-off consultation frequency.
+- **AstroPath Subscription & LTV Multiplier (Target Hypotheses for Validation):**
   1. **₹299/month AstroPath Journey Plan:** Recurring subscription revenue.
-  2. **Journey-Triggered Follow-Ups (₹149):** Higher conversion due to contextual relevance.
-  3. **LTV Multiplier:** Estimated 3x to 5x increase in customer lifetime value with zero additional CAC.`
+  2. **Journey-Triggered Follow-Ups (₹149):** Higher conversion due to contextual transit timing.
+  3. **Hypothesized LTV Multiplier:** Target 3x to 5x increase in customer lifetime value with zero incremental acquisition cost.`
   },
   {
     page: 5,
     title: 'Proposed Solution: AstroPath',
-    content: `### The AstroPath Architecture
+    content: `### The AstroPath Architecture: Consultation Memory & Adaptive Journey
 AstroPath acts as an intelligent bridge between the human astrologer and the user's daily life:
-- **Instant Summary:** AI extracts concern, astrologer guidance, and key planetary timestamps immediately post-call.
-- **30-Day Journey Plan:** Milestone-based roadmap tailored to the specific concern.
-- **Daily Micro Check-in:** 45-second interactive check-in maintaining habit loop engagement.
-- **Planetary Transits:** Automated alerts when transits affect the user's specific life domain.`
+- **Consultation Memory:** AI structures concern, astrologer advice, and key planetary transits immediately post-call.
+- **Adaptive 30-Day Journey Plan:** Milestone-based roadmap that adjusts based on user progress and life updates.
+- **Daily Micro Check-in:** 45-second interactive reflection maintaining habit loop engagement.
+- **Outcome Feedback Loop:** Captures whether advice was acted upon and feeds context to the next consultation.`
   },
   {
     page: 6,
     title: 'Interactive User Experience Flow',
-    content: `### 7-Step Golden Path
-1. **Landing & Demo Activation:** Instant entry into Priya's career transition journey.
-2. **Post-Consultation Summary:** Key guidance from Astrologer Kavita.
-3. **Journey Plan Dashboard:** 30-day timeline with planetary markers (Saturn direct, Mercury retrograde).
-4. **Daily Check-in:** Question + Slider + Planetary Nudge.
-5. **Insight & Reward:** Personalized feedback + Consistency badge.
-6. **Cosmic Share Card:** Native Instagram Stories / WhatsApp shareable asset.
-7. **Escalation & Booking:** One-tap follow-up consultation at pivotal moments.`
+    content: `### 8-Step Closed-Loop Journey
+1. **Landing & Custom Concern Input:** Custom prompt input or 1-tap quick-chips for live Gemini AI.
+2. **Post-Consultation Summary:** Structured advice extracted from Astrologer Kavita's session.
+3. **30-Day Journey Dashboard:** Visual roadmap with transits (Saturn direct, Mercury retrograde).
+4. **Daily Micro Check-in:** Reflection slider + planetary transit nudge.
+5. **Insight & Consistency Reward:** Score badge + progress streak.
+6. **Cosmic Share Card:** Native Instagram Stories / WhatsApp shareable graphic.
+7. **Pivotal Escalation & Booking:** Follow-up booking (₹149) & subscription tier (₹299/mo).
+8. **Outcome Loop & Feedback:** "What's changed since your call?" -> Adaptive journey update & feedback.`
   },
   {
     page: 7,
     title: 'Retention & Viral Growth Loops',
-    content: `### Engineered K-Factor and Habit Formation
+    content: `### Engineered Habit Formation & Organic Sharing
 - **Duolingo-Style Habit Loop:** Daily 45-second check-ins build streak psychology without cognitive fatigue.
-- **Viral Social Loop:** Users share milestone cards ("Day 15 of my Career Journey with AstroLive") to Instagram Stories. Friends tap the sticker, landing on AstroLive with native referral context.
-- **Retention Impact:** Projected 40% lift in D30 active retention and 2.5x increase in repeat consultations.`
+- **Viral Social Loop:** Users share milestone cards ("Day 15 of my Career Journey with AstroLive") to social stories. Friends click, landing on AstroLive with referral context.
+- **Hypothesized Retention Target:** Target 25–40% lift in D30 active retention and 2.5x increase in repeat consultation conversion (to be validated in pilot).`
   },
   {
     page: 8,
     title: 'Competitive Differentiation Matrix',
     content: `### AstroPath vs. Market Incumbents
-- **AstroTalk:** Massive scale, but transactional marketplace without structured follow-up or memory.
+- **AstroTalk:** Massive scale, but transactional marketplace without structured post-session memory.
 - **Co-Star:** Strong social sharing, but lacks human astrologer consultation trust.
 - **Melooha / AskSoma:** AI-first, lacking human expert escalation.
-- **AstroPath Advantage:** Combines the trust and high willingness-to-pay of human astrologers with the continuous engagement and retention mechanics of modern AI apps.`
+- **AstroPath Advantage:** Combines the trust and high willingness-to-pay of human astrologers with the continuous engagement, adaptive memory, and retention mechanics of modern AI apps.`
   },
   {
     page: 9,
     title: 'Feasibility & Scalability',
     content: `### Technical & Operational Feasibility
-- **Zero Heavy Infrastructure:** Built on top of existing consultation chat logs and user profile data.
-- **AI Integration:** Leverages LLM pipelines to parse chat transcripts into structured 30-day milestones instantly.
-- **Astrologer Adoption:** Astrologers love AstroPath because it pre-qualifies follow-up clients and increases repeat commission earnings without extra effort.`
+- **Zero Infrastructure Overhead:** Built on top of existing consultation chat logs and user profile data.
+- **Client-Side / Serverless AI Integration:** Leverages Gemini API pipelines to parse transcripts into structured 30-day milestones instantly.
+- **Astrologer Alignment:** Astrologers benefit because AstroPath pre-qualifies follow-up clients and increases repeat consultation earnings without extra manual effort.`
   },
   {
     page: 10,
     title: 'Risk Analysis & Mitigation',
-    content: `### Red Team Attack Validation
-- **Attack:** "Users won't return for daily check-ins." -> **Mitigation:** Check-ins take 45 seconds and focus on life reflections, not complex astrology. Planetary nudges provide real utility.
-- **Attack:** "Competitors can copy this." -> **Mitigation:** AstroLive owns the human consultation data. First-mover advantage in post-consultation continuity creates insurmountable data moats.`
+    content: `### Red Team Validation & Risk Mitigation
+- **Risk:** "Users won't return for daily check-ins." -> **Mitigation:** Check-ins take 45 seconds and focus on life reflections, not complex astrology. Planetary transits provide practical utility.
+- **Risk:** "Competitors can attempt to copy." -> **Mitigation:** AstroLive owns the human consultation data. Building a proprietary learning loop from first-party consultation and outcome data creates strong defensibility over time.`
   },
   {
     page: 11,
     title: 'References & Citations',
     content: `### Verified Sources & Industry Reports
-1. AstroLive Official Site (astrolive.app) — Platform baseline [A]
-2. India Astrology App Market Report (2025) — $1.63M to $1.8B CAGR [A]
-3. AstroTalk FY25 Financials & Growth Benchmarks [A]
-4. User Review Sentiment Analysis (Google Play & App Store) [B]
-5. Co-Star Social Sharing Viral Mechanics [C]
-6. Nir Eyal — Hooked: Habit-Forming Products [D]
-7. Behavioral Research on Astrology App Retention [A]`
+1. AstroLive Official Website & App Listings (astrolive.app) — Platform baseline [A]
+2. India Online Astrology Market Report (2024–2030) — ~$163M to ~$1.8B (49% CAGR) [A]
+3. AstroTalk FY25 Financial Performance & Industry Benchmarks [A]
+4. User Review Sentiment Analysis (Google Play & Apple App Store) [B]
+5. Co-Star Social Sharing & Viral Growth Mechanics [C]
+6. Nir Eyal — Hooked: How to Build Habit-Forming Products [D]
+7. Industry Benchmark Data on Personalization Retention in Mobile Apps [A]`
   },
   {
     page: 12,
     title: 'AI Tools Disclosure',
     content: `### Hackathon Compliance & Tool Disclosure
 In accordance with AstroHack 2026 guidelines, all AI tools utilized during research, strategy formulation, and prototype development are fully disclosed:
+- **Google Gemini 1.5/3.6 Flash API:** Used for live journey generation, personalized insights, and planetary transit nudges.
 - **Google Antigravity & Claude Sonnet:** Used for product strategy synthesis, forensic teardown structure, and React prototype code generation.
-- **Claude.ai:** Utilized for red-team simulation and judge Q&A preparation.
 - **Participant:** Ridhi Jain (BBA 2026, Solo Participant).`
   }
 ];

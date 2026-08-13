@@ -90,13 +90,14 @@ Return ONLY valid JSON without markdown formatting.`;
           <div>
             <span className="text-xs text-[#8B95B0] block uppercase tracking-wider">AstroPath Interactive Demo</span>
             <span className="font-heading font-bold text-white text-sm sm:text-base">
-              {step === 1 && 'Step 1: Landing & Demo Persona'}
+              {step === 1 && 'Step 1: Landing & Custom Concern'}
               {step === 2 && 'Step 2: Post-Consultation Summary'}
               {step === 3 && 'Step 3: 30-Day Journey Plan'}
               {step === 4 && 'Step 4: Daily Micro Check-in'}
               {step === 5 && 'Step 5: AI Insight & Reward'}
               {step === 6 && 'Step 6: Cosmic Share Card'}
               {step === 7 && 'Step 7: Pivotal Escalation & Booking'}
+              {step === 8 && 'Step 8: Outcome Loop & Adaptive Feedback'}
             </span>
           </div>
         </div>
@@ -111,8 +112,8 @@ Return ONLY valid JSON without markdown formatting.`;
               <ArrowLeft className="w-4 h-4" />
             </button>
           )}
-          <span className="text-xs text-[#8B95B0] px-2 font-mono">0{step} / 07</span>
-          {step < 7 && (
+          <span className="text-xs text-[#8B95B0] px-2 font-mono">0{step} / 08</span>
+          {step < 8 && (
             <button
               onClick={() => setStep(step + 1)}
               className="p-2 rounded-xl bg-[#2DD4BF] text-[#080B1A] font-bold hover:bg-[#25B8A5] transition-all"
@@ -547,13 +548,76 @@ Return ONLY valid JSON without markdown formatting.`;
             </div>
           </div>
 
-          <div className="text-center pt-4">
+          <div className="flex justify-center pt-2">
+            <button
+              onClick={() => setStep(8)}
+              className="px-6 py-3 rounded-xl bg-[#2DD4BF] text-[#080B1A] font-bold text-sm hover:bg-[#25B8A5] transition-all flex items-center space-x-2"
+            >
+              <span>Continue to Step 8: Outcome Loop</span>
+              <ArrowRight className="w-4 h-4" />
+            </button>
+          </div>
+
+          <div className="text-center pt-2">
             <button
               onClick={() => setStep(1)}
               className="inline-flex items-center space-x-2 text-xs text-[#8B95B0] hover:text-white transition-all"
             >
               <RefreshCw className="w-3.5 h-3.5" />
               <span>Restart AstroPath Prototype Demo</span>
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* STEP 8: OUTCOME LOOP & ADAPTIVE FEEDBACK */}
+      {step === 8 && (
+        <div className="bg-[#0F1629] border border-[#1F293D] rounded-3xl p-6 sm:p-10 space-y-8 shadow-xl">
+          <div className="text-center max-w-lg mx-auto space-y-2">
+            <span className="text-xs text-[#2DD4BF] uppercase font-bold tracking-wider">Closed-Loop Learning Moat</span>
+            <h2 className="text-2xl font-heading font-bold text-white">Step 8: Outcome Loop & Adaptive Feedback</h2>
+            <p className="text-sm text-[#8B95B0]">
+              Over time, AstroPath converts consultation guidance into verified real-world outcomes — creating a proprietary learning loop that pre-qualifies repeat consultations.
+            </p>
+          </div>
+
+          <div className="bg-[#151C30] border border-[#222E48] p-6 rounded-2xl space-y-5 max-w-lg mx-auto">
+            <h4 className="font-bold text-white text-sm">"What's changed since your consultation with Kavita?"</h4>
+            
+            <div className="space-y-3">
+              <div className="p-4 rounded-xl bg-[#080B1A] border border-[#2A3752] flex items-center justify-between">
+                <div>
+                  <div className="font-bold text-white text-xs">✅ Followed Kavita's advice & took action</div>
+                  <div className="text-[11px] text-[#8B95B0] mt-0.5">Applied guidance to job research; waiting for Saturn direct</div>
+                </div>
+                <span className="text-xs text-[#2DD4BF] font-mono font-bold">+50 pts</span>
+              </div>
+
+              <div className="p-4 rounded-xl bg-[#080B1A] border border-[#2A3752] flex items-center justify-between">
+                <div>
+                  <div className="font-bold text-white text-xs">⚡ Something unexpected changed in situation</div>
+                  <div className="text-[11px] text-[#8B95B0] mt-0.5">Received a new offer deadline; timeline shifted</div>
+                </div>
+                <span className="text-xs text-[#F4A830] font-mono font-bold">Adapts Plan</span>
+              </div>
+
+              <div className="p-4 rounded-xl bg-[#080B1A] border border-[#2A3752] flex items-center justify-between">
+                <div>
+                  <div className="font-bold text-white text-xs">🚨 Need urgent clarification from Kavita</div>
+                  <div className="text-[11px] text-[#8B95B0] mt-0.5">Book express 10-minute follow-up session</div>
+                </div>
+                <span className="text-xs text-[#9333EA] font-mono font-bold">Express Call</span>
+              </div>
+            </div>
+          </div>
+
+          <div className="flex flex-wrap justify-center gap-4">
+            <button
+              onClick={() => setStep(1)}
+              className="px-6 py-3 rounded-xl bg-[#2DD4BF] text-[#080B1A] font-bold text-sm hover:bg-[#25B8A5] transition-all flex items-center space-x-2 shadow-lg shadow-[#2DD4BF]/20"
+            >
+              <RefreshCw className="w-4 h-4" />
+              <span>Restart Demo Journey</span>
             </button>
           </div>
         </div>

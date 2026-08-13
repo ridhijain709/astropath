@@ -14,7 +14,7 @@
 
 ## 💡 The Core Insight
 
-> *AstroLive wins the 15-minute consultation transaction. It abandons the user the moment the chat ends.*
+> *AstroLive excels at real-time 15-minute consultations. AstroPath captures the uncaptured post-consultation continuity layer.*
 
 **AstroPath** transforms every AstroLive consultation into a **personalised 30-day life-guidance journey** — so your astrologer's wisdom stays with you, not just for 15 minutes, but through every moment that matters.
 

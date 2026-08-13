@@ -30,7 +30,7 @@ export const WarRoomDashboard: React.FC<WarRoomDashboardProps> = ({ setActiveTab
           </h1>
           
           <p className="text-base sm:text-lg text-[#8B95B0] mb-8 leading-relaxed">
-            Welcome to Ridhi Jain&apos;s individual war room. AstroLive wins the 15-minute consultation transaction but abandons the user afterwards. We designed <strong className="text-[#2DD4BF]">AstroPath</strong> — a post-consultation journey layer that turns every chat into an evolving 30-day life guidance path.
+            Welcome to Ridhi Jain&apos;s individual war room. AstroLive excels at the 15-minute consultation transaction. We identified a key post-consultation continuity opportunity and designed <strong className="text-[#2DD4BF]">AstroPath</strong> — a post-consultation journey layer that turns every chat into an evolving 30-day life guidance path.
           </p>
 
           <div className="flex flex-wrap gap-4">
@@ -62,7 +62,7 @@ export const WarRoomDashboard: React.FC<WarRoomDashboardProps> = ({ setActiveTab
         </div>
         <div className="p-6 rounded-2xl bg-[#0F1629] border border-[#1F293D] shadow-lg">
           <div className="text-[#8B95B0] text-xs font-medium uppercase tracking-wider mb-2">Market Growth</div>
-          <div className="text-2xl font-heading font-bold text-white">$1.63M → $1.8B</div>
+          <div className="text-2xl font-heading font-bold text-white">~$163M → ~$1.8B</div>
           <div className="text-xs text-[#8B95B0] mt-1">49% CAGR by 2030</div>
         </div>
         <div className="p-6 rounded-2xl bg-[#0F1629] border border-[#1F293D] shadow-lg">
