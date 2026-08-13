@@ -73,7 +73,10 @@ Return ONLY valid JSON without markdown formatting.`;
 
   const handleShare = () => {
     setIsShared(true);
-    setTimeout(() => setIsShared(false), 3000);
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(`Day 1 of my 30-day cosmic career path on AstroLive AstroPath ✦ Astrologer Kavita's guidance: "Do not rush the transition." Join me on astrolive.app/astropath #AstroPath #AstroLive`);
+    }
+    setTimeout(() => setIsShared(false), 3500);
   };
 
   return (
@@ -162,6 +165,32 @@ Return ONLY valid JSON without markdown formatting.`;
                   placeholder="e.g. Relocating to London for tech job in September"
                   className="w-full px-4 py-2.5 rounded-xl bg-[#080B1A] border border-[#2A3752] text-sm text-white focus:outline-none focus:border-[#2DD4BF]"
                 />
+                
+                {/* Preset Chips */}
+                <div className="flex flex-wrap gap-2 mt-2">
+                  <span className="text-[11px] text-[#8B95B0] self-center mr-1">Try preset:</span>
+                  <button
+                    type="button"
+                    onClick={() => setCustomConcern('Transitioning from corporate marketing to AI product strategy')}
+                    className="text-xs px-2.5 py-1 rounded-lg bg-[#080B1A] hover:bg-[#1A243B] text-[#2DD4BF] border border-[#2DD4BF]/30 transition-all"
+                  >
+                    💼 Career Switch
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setCustomConcern('Evaluating marriage compatibility & financial timing for 2027')}
+                    className="text-xs px-2.5 py-1 rounded-lg bg-[#080B1A] hover:bg-[#1A243B] text-[#F4A830] border border-[#F4A830]/30 transition-all"
+                  >
+                    ❤️ Marriage & Finance
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setCustomConcern('Should I launch my AI startup in Q4 or wait for 2027?')}
+                    className="text-xs px-2.5 py-1 rounded-lg bg-[#080B1A] hover:bg-[#1A243B] text-[#9333EA] border border-[#9333EA]/30 transition-all"
+                  >
+                    🚀 Startup Launch
+                  </button>
+                </div>
               </div>
 
               <button
