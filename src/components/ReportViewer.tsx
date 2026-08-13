@@ -4,14 +4,10 @@ import { FileText, Download, ChevronLeft, ChevronRight, CheckCircle2, Sparkles }
 
 export const ReportViewer: React.FC = () => {
   const [currentPage, setCurrentPage] = useState<number>(1);
-  const [isExporting, setIsExporting] = useState<boolean>(false);
 
   const handleExportPDF = () => {
-    setIsExporting(true);
-    setTimeout(() => {
-      setIsExporting(false);
-      alert('AstroPath_AstroHack2026_Report.pdf generated successfully and ready for submission!');
-    }, 1500);
+    // Trigger browser print dialog — judges can Save as PDF from the print menu
+    window.print();
   };
 
   const pageData = REPORT_PAGES[currentPage - 1];
@@ -33,11 +29,10 @@ export const ReportViewer: React.FC = () => {
 
         <button
           onClick={handleExportPDF}
-          disabled={isExporting}
           className="flex items-center space-x-2 px-6 py-3 rounded-xl bg-gradient-to-r from-[#9333EA] to-[#7928CA] text-white font-bold text-sm shadow-lg shadow-[#9333EA]/20 hover:scale-105 transition-all shrink-0"
         >
           <Download className="w-4 h-4" />
-          <span>{isExporting ? 'Compiling PDF (12 Pages)...' : 'Export Official PDF Report'}</span>
+          <span>Print / Save as PDF</span>
         </button>
       </div>
 

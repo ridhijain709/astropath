@@ -515,7 +515,7 @@ Return ONLY valid JSON without markdown formatting.`;
               className="px-6 py-3 rounded-xl bg-[#2DD4BF] text-[#080B1A] font-bold text-sm hover:bg-[#25B8A5] transition-all flex items-center space-x-2"
             >
               <Share2 className="w-4 h-4" />
-              <span>{isShared ? 'Link Copied to Clipboard! ✨' : 'Share to WhatsApp / Insta'}</span>
+              <span>{isShared ? 'Link Copied to Clipboard! ✨' : 'Copy Shareable Insight Card'}</span>
             </button>
             <button
               onClick={() => setStep(7)}
@@ -533,8 +533,8 @@ Return ONLY valid JSON without markdown formatting.`;
           <div className="flex items-center space-x-3 bg-[#F4A830]/10 border border-[#F4A830]/30 p-4 rounded-2xl">
             <Clock className="w-6 h-6 text-[#F4A830] shrink-0" />
             <div>
-              <h4 className="font-bold text-white text-sm">🔔 Pivotal Planetary Moment Approaching</h4>
-              <p className="text-xs text-[#8B95B0]">Saturn goes direct in 3 days — your astrologer flagged this as your key decision window.</p>
+              <h4 className="font-bold text-white text-sm">🔔 High-Intent Moment Detected</h4>
+              <p className="text-xs text-[#8B95B0]">Your journey has reached a key decision window — your astrologer flagged this as the time to review progress and determine next steps.</p>
             </div>
           </div>
 
@@ -543,7 +543,7 @@ Return ONLY valid JSON without markdown formatting.`;
               <span className="text-xs text-[#2DD4BF] uppercase font-bold tracking-wider">Revenue Loop #1</span>
               <h3 className="font-heading font-bold text-white text-lg">Follow-up Consultation with Kavita</h3>
               <p className="text-xs text-[#8B95B0] leading-relaxed">
-                83 users with similar career journeys booked a 15-minute follow-up when Saturn went direct. Review your 30-day milestone progress with your astrologer.
+                Users reaching this high-intent milestone benefit most from reviewing their 30-day progress with their astrologer. This is AstroPath's primary conversion trigger — routing the right users back at the right moment.
               </p>
               <div className="flex items-center justify-between pt-2">
                 <span className="text-lg font-bold text-white">₹149 <span className="text-xs text-[#8B95B0] font-normal">(Special Journey Rate)</span></span>
@@ -604,7 +604,7 @@ Return ONLY valid JSON without markdown formatting.`;
             <span className="text-xs text-[#2DD4BF] uppercase font-bold tracking-wider">Closed-Loop Moat & Adaptive Engine</span>
             <h2 className="text-2xl font-heading font-bold text-white">Step 8: Outcome Loop & Adaptive Feedback</h2>
             <p className="text-sm text-[#8B95B0]">
-              AstroPath converts consultation guidance into verified real-world outcomes — adapting your journey dynamically and pre-qualifying follow-up sessions.
+              AstroPath converts consultation guidance into self-reported real-world outcome signals — adapting your journey dynamically and pre-qualifying follow-up sessions at the right moment.
             </p>
           </div>
 

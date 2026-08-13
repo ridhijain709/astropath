@@ -2,13 +2,13 @@ import { ComplianceItem, TeardownItem, CompetitorItem, OpportunityScore } from '
 
 export const COMPLIANCE_ITEMS: ComplianceItem[] = [
   { requirement: 'Registered individually', status: 'Done', notes: 'Solo participant: Ridhi Jain (BBA 2026)' },
-  { requirement: 'Working prototype — publicly accessible URL', status: 'Build by Aug 17', notes: 'Live on Cloud Run / Vercel' },
+  { requirement: 'Working prototype — publicly accessible URL', status: 'Done', notes: 'Live on GitHub Pages — ridhijain709.github.io/astropath' },
   { requirement: 'Prototype not locked/private', status: 'Verify before submit', notes: 'Zero auth required for demo' },
   { requirement: 'Project report — minimum 8 pages', status: 'Write Aug 19', notes: 'Formatted 12-page PDF report included' },
   { requirement: 'Report: Problem Statement', status: 'Done', notes: 'Post-consultation value evaporation' },
   { requirement: 'Report: AstroLive Teardown', status: 'Done', notes: 'Stage-by-stage friction mapping' },
   { requirement: 'Report: Proposed Solution', status: 'Done', notes: 'AstroPath 30-day journey layer' },
-  { requirement: 'Report: Expected Impact', status: 'Done', notes: 'D30 retention +40%, ₹299/mo LTV lift' },
+  { requirement: 'Report: Expected Impact', status: 'Done', notes: 'D30 retention lift (target hypothesis) + ₹299/mo LTV expansion' },
   { requirement: 'AI tools disclosed in report', status: 'Done', notes: 'Google Antigravity, Claude Sonnet' },
   { requirement: 'External sources cited', status: 'Done', notes: '10 verified industry & competitor sources' },
   { requirement: 'Submission by 20 Aug 11:59 PM IST', status: 'Verify before submit', notes: 'Targeting 18:00 IST on Aug 19' },
@@ -45,7 +45,7 @@ export const TEARDOWN_ITEMS: TeardownItem[] = [
   },
   {
     stage: 'Post-Consultation (The Leak)',
-    currentAstroLive: 'Chat ends. User gets nothing. Zero follow-up.',
+    currentAstroLive: 'Chat ends. Post-consultation continuity is not currently built into the product flow.',
     userFriction: '"Where do I go from here? What did we decide?"',
     businessProblem: 'Value evaporates instantly; relationship terminates',
     opportunity: 'Consultation Memory Layer: 30-day evolving journey'
@@ -62,7 +62,7 @@ export const TEARDOWN_ITEMS: TeardownItem[] = [
     currentAstroLive: 'No native sharing mechanism',
     userFriction: 'Astrology is inherently social, but product is strictly individual',
     businessProblem: 'Zero organic K-factor / viral coefficient',
-    opportunity: 'Shareable "Cosmic Insight Card" for Instagram Stories & WhatsApp'
+    opportunity: 'Shareable \'Cosmic Insight Card\' — copyable social graphic for WhatsApp and Instagram caption sharing'
   },
   {
     stage: 'Monetisation',

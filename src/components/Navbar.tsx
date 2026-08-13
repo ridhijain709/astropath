@@ -1,6 +1,6 @@
 import React from 'react';
 import { ActiveTab } from '../types';
-import { Shield, Sparkles, FileText, Award, Calendar, User } from 'lucide-react';
+import { Shield, Sparkles, FileText, User } from 'lucide-react';
 
 interface NavbarProps {
   activeTab: ActiveTab;
@@ -26,11 +26,9 @@ export const Navbar: React.FC<NavbarProps> = ({ activeTab, setActiveTab }) => {
               </span>
             </div>
             <div className="flex items-center space-x-3 text-xs text-[#8B95B0] mt-0.5">
-              <span className="flex items-center"><User className="w-3 h-3 mr-1 text-[#F4A830]" /> Ridhi Jain (Solo)</span>
+              <span className="flex items-center"><User className="w-3 h-3 mr-1 text-[#F4A830]" /> Ridhi Jain · AstroHack 2026</span>
               <span>•</span>
-              <span className="flex items-center"><Calendar className="w-3 h-3 mr-1 text-[#2DD4BF]" /> Due: 20 Aug 2026</span>
-              <span>•</span>
-              <span className="hidden sm:flex items-center text-[#F4A830]"><Award className="w-3 h-3 mr-1" /> ₹1 Lakh Prize</span>
+              <span className="hidden sm:flex items-center">AI-Assisted · Human-Led Continuity Layer</span>
             </div>
           </div>
         </div>
