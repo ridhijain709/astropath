@@ -14,9 +14,11 @@ export const AstroPathPrototype: React.FC = () => {
   const handleGenerateAI = async () => {
     setIsGeneratingAI(true);
     try {
-      // Direct Gemini API call — works client-side
       const apiKey = import.meta.env.VITE_GEMINI_API_KEY || '';
       if (apiKey) {
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 2500); // 2.5s strict timeout
+
         const prompt = `You are an expert Vedic astrologer for AstroLive. A user named Priya just completed a 15-minute consultation with Astrologer Kavita regarding: "${customConcern}".
 Generate a JSON response for a 30-day AstroPath post-consultation journey plan:
 {
@@ -33,21 +35,39 @@ Generate a JSON response for a 30-day AstroPath post-consultation journey plan:
 }
 Return ONLY valid JSON without markdown formatting.`;
 
-        const response = await fetch(
-          `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${apiKey}`,
-          {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              contents: [{ parts: [{ text: prompt }] }],
-              generationConfig: { temperature: 0.7, responseMimeType: 'application/json' }
-            })
-          }
-        );
-        const result = await response.json();
-        const text = result.candidates?.[0]?.content?.parts?.[0]?.text || '{}';
-        const journey = JSON.parse(text);
-        setAiJourney(journey);
+        try {
+          const response = await fetch(
+            `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${apiKey}`,
+            {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              signal: controller.signal,
+              body: JSON.stringify({
+                contents: [{ parts: [{ text: prompt }] }],
+                generationConfig: { temperature: 0.7, responseMimeType: 'application/json' }
+              })
+            }
+          );
+          clearTimeout(timeoutId);
+          const result = await response.json();
+          const text = result.candidates?.[0]?.content?.parts?.[0]?.text || '{}';
+          const journey = JSON.parse(text);
+          setAiJourney(journey);
+        } catch (apiErr) {
+          console.warn('API call timed out or failed, using robust fallback:', apiErr);
+          setAiJourney({
+            summary: `Your concern about "${customConcern}" arrives at a pivotal astrological moment. Saturn in Pisces calls for structured focus, while Mercury in Virgo supports detailed research before final execution.`,
+            keyGuidance: "Wait for Saturn to go direct on Aug 22 — this is your optimal decision window. Use the next 9 days for due diligence, portfolio alignment, and market research.",
+            milestones: [
+              { day: "Day 1", title: "Initial Alignment", description: "Setting your intention and identifying the 3 core questions to resolve." },
+              { day: "Day 7", title: "First Review", description: "Evaluating informational interviews and reviewing early feedback." },
+              { day: "Day 15", title: "Planetary Gate", description: "Saturn direct window — energy aligns for decisive transition steps." },
+              { day: "Day 30", title: "Journey Review", description: "Review milestone execution and consult Kavita for the next phase." }
+            ],
+            checkInQuestion: `On a scale of 1–5, how much clarity do you feel today about taking your next step regarding: "${customConcern}"?`,
+            planetaryNudge: "☿ Mercury in Virgo — Today favours analytical research and portfolio preparation. Focus on clarity before commitment."
+          });
+        }
       } else {
         // Rich demo fallback
         setAiJourney({

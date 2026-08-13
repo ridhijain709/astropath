@@ -141,11 +141,46 @@ Users consult astrologers during acute life transitions (job switches, relations
     page: 5,
     title: 'Proposed Solution: AstroPath',
     content: `### The AstroPath Architecture: Consultation Memory & Adaptive Journey
-AstroPath acts as an intelligent bridge between the human astrologer and the user's daily life:
-- **Consultation Memory:** AI structures concern, astrologer advice, and key planetary transits immediately post-call.
-- **Adaptive 30-Day Journey Plan:** Milestone-based roadmap that adjusts based on user progress and life updates.
+
+\`\`\`
+  [ASTROLIVE HUMAN CONSULTATION]
+                 │
+                 ▼
+     ┌──────────────────────┐
+     │ CONSULTATION MEMORY  │
+     │ Concern • Advice     │
+     │ Goals • Transits     │
+     └──────────┬───────────┘
+                ▼
+     ┌──────────────────────┐
+     │    ASTROPATH AI      │
+     │ Personalization      │
+     │ Journey Generation   │
+     │ Check-in Adaptation  │
+     └──────────┬───────────┘
+                ▼
+       30-DAY USER JOURNEY
+                │
+     ┌──────────┴──────────┐
+     ▼                     ▼
+MICRO CHECK-INS       MILESTONES
+     │                     │
+     └──────────┬──────────┘
+                ▼
+         OUTCOME SIGNAL
+                │
+     ┌──────────┴──────────┐
+     ▼                     ▼
+CONTINUE JOURNEY      NEED HELP?
+                           │
+                           ▼
+                  ASTROLIVE FOLLOW-UP
+\`\`\`
+
+- **Consultation Memory:** Captures concern, advice, and key transit timestamps post-call.
+- **Adaptive 30-Day Journey Plan:** Milestone-based roadmap that adjusts based on user progress.
 - **Daily Micro Check-in:** 45-second interactive reflection maintaining habit loop engagement.
-- **Outcome Feedback Loop:** Captures whether advice was acted upon and feeds context to the next consultation.`
+- **Outcome Feedback Loop:** Captures whether advice was acted upon and routes high-intent moments to human follow-up consultations.`
   },
   {
     page: 6,
