@@ -19,19 +19,19 @@ export const AstroPathPrototype: React.FC = () => {
         const controller = new AbortController();
         const timeoutId = setTimeout(() => controller.abort(), 2500); // 2.5s strict timeout
 
-        const prompt = `You are an expert Vedic astrologer for AstroLive. A user named Priya just completed a 15-minute consultation with Astrologer Kavita regarding: "${customConcern}".
+        const prompt = `You are the AI continuity assistant for an AstroLive consultation. Use Astrologer Kavita's advice and user Priya's concern: "${customConcern}" to transform existing guidance into a structured 30-day follow-through journey. Do not invent new astrological calculations or replace the astrologer's interpretation.
 Generate a JSON response for a 30-day AstroPath post-consultation journey plan:
 {
-  "summary": "A 2-sentence empathetic professional astrological summary of the consultation.",
-  "keyGuidance": "The core astrological recommendation or transit alignment.",
+  "summary": "A 2-sentence professional summary capturing the astrologer's guidance and recommended follow-through.",
+  "keyGuidance": "Astrologer Kavita's core recommendation (e.g. focus on research and due diligence before committing).",
   "milestones": [
     { "day": "Day 1", "title": "Initial Alignment", "description": "Setting intention and reviewing immediate readiness." },
     { "day": "Day 7", "title": "First Review", "description": "Review of tactical action steps taken." },
-    { "day": "Day 15", "title": "Planetary Gate", "description": "Key transit alignment window opens." },
+    { "day": "Day 15", "title": "Decision Window", "description": "Key review window recommended by astrologer." },
     { "day": "Day 30", "title": "Journey Review", "description": "Outcome evaluation and follow-up consultation." }
   ],
   "checkInQuestion": "A targeted 45-second micro reflection question for Day 1 specific to this concern.",
-  "planetaryNudge": "A relevant astrological transit alert tailored to this concern. Under 40 words."
+  "planetaryNudge": "A daily reflection reminder grounded in the astrologer's consultation advice. Under 40 words."
 }
 Return ONLY valid JSON without markdown formatting.`;
 
@@ -56,31 +56,31 @@ Return ONLY valid JSON without markdown formatting.`;
         } catch (apiErr) {
           console.warn('API call timed out or failed, using robust fallback:', apiErr);
           setAiJourney({
-            summary: `Your concern about "${customConcern}" arrives at a pivotal astrological moment. Saturn in Pisces calls for structured focus, while Mercury in Virgo supports detailed research before final execution.`,
-            keyGuidance: "Wait for Saturn to go direct on Aug 22 — this is your optimal decision window. Use the next 9 days for due diligence, portfolio alignment, and market research.",
+            summary: `Astrologer Kavita's Guidance Summary: Your concern regarding "${customConcern}" requires structured research and validation before taking final action.`,
+            keyGuidance: "Astrologer Kavita's Advice: 'Do not rush the transition. Use the next 3 weeks for due diligence, portfolio alignment, and market research before committing.'",
             milestones: [
               { day: "Day 1", title: "Initial Alignment", description: "Setting your intention and identifying the 3 core questions to resolve." },
               { day: "Day 7", title: "First Review", description: "Evaluating informational interviews and reviewing early feedback." },
-              { day: "Day 15", title: "Planetary Gate", description: "Saturn direct window — energy aligns for decisive transition steps." },
+              { day: "Day 15", title: "Decision Window", description: "Optimal review window — energy aligns for decisive transition steps." },
               { day: "Day 30", title: "Journey Review", description: "Review milestone execution and consult Kavita for the next phase." }
             ],
             checkInQuestion: `On a scale of 1–5, how much clarity do you feel today about taking your next step regarding: "${customConcern}"?`,
-            planetaryNudge: "☿ Mercury in Virgo — Today favours analytical research and portfolio preparation. Focus on clarity before commitment."
+            planetaryNudge: "AstroPath Reflection — Today favours analytical research and portfolio preparation. Focus on clarity before commitment."
           });
         }
       } else {
         // Rich demo fallback
         setAiJourney({
-          summary: `Your concern about "${customConcern}" arrives at a pivotal astrological moment. Saturn in Pisces calls for structured focus, while Mercury in Virgo supports detailed research before final execution.`,
-          keyGuidance: "Wait for Saturn to go direct on Aug 22 — this is your optimal decision window. Use the next 9 days for due diligence, portfolio alignment, and market research.",
+          summary: `Astrologer Kavita's Guidance Summary: Your concern regarding "${customConcern}" requires structured research and validation before taking final action.`,
+          keyGuidance: "Astrologer Kavita's Advice: 'Do not rush the transition. Use the next 3 weeks for due diligence, portfolio alignment, and market research before committing.'",
           milestones: [
             { day: "Day 1", title: "Initial Alignment", description: "Setting your intention and identifying the 3 core questions to resolve." },
             { day: "Day 7", title: "First Review", description: "Evaluating informational interviews and reviewing early feedback." },
-            { day: "Day 15", title: "Planetary Gate", description: "Saturn direct window — energy aligns for decisive transition steps." },
+            { day: "Day 15", title: "Decision Window", description: "Optimal review window — energy aligns for decisive transition steps." },
             { day: "Day 30", title: "Journey Review", description: "Review milestone execution and consult Kavita for the next phase." }
           ],
           checkInQuestion: `On a scale of 1–5, how much clarity do you feel today about taking your next step regarding: "${customConcern}"?`,
-          planetaryNudge: "☿ Mercury in Virgo — Today favours analytical research and portfolio preparation. Focus on clarity before commitment."
+          planetaryNudge: "AstroPath Reflection — Today favours analytical research and portfolio preparation. Focus on clarity before commitment."
         });
       }
       setStep(2);
@@ -663,24 +663,53 @@ Return ONLY valid JSON without markdown formatting.`;
 
             {/* Dynamic Adaptive Feedback Box */}
             {outcomeSelection === 'progress' && (
-              <div className="p-4 rounded-xl bg-[#2DD4BF]/10 border border-[#2DD4BF]/30 text-left space-y-2 animate-fadeIn">
+              <div className="p-4 rounded-xl bg-[#2DD4BF]/10 border border-[#2DD4BF]/30 text-left space-y-3 animate-fadeIn">
                 <div className="font-bold text-[#2DD4BF] text-xs flex items-center space-x-1.5">
-                  <span>🎉 Milestone Progress Logged!</span>
+                  <span>🎉 Milestone Progress Logged — Journey Advanced!</span>
                 </div>
-                <p className="text-xs text-[#F0EDE8]">
-                  Kavita&apos;s guidance alignment: <strong>Phase 2 portfolio readiness unlocked.</strong> Your consistency score increased to 90%. Next milestone: Saturn direct review on Aug 22.
-                </p>
+                <p className="text-xs text-[#8B95B0]">Kavita&apos;s guidance is working. Your path continues to the next phase.</p>
+                <div className="bg-[#0A0E1A] border border-[#2DD4BF]/20 rounded-xl p-3 space-y-1">
+                  <div className="text-[10px] text-[#2DD4BF] font-bold uppercase tracking-wider">→ Next Milestone Unlocked</div>
+                  <div className="font-bold text-white text-xs">Day 15 · Decision Window</div>
+                  <div className="text-[11px] text-[#8B95B0]">Optimal review window opens — prepare your final evaluation criteria and present to your mentor.</div>
+                </div>
+                <div className="text-[11px] text-[#2DD4BF] font-mono">Consistency Score: 90% · +50 pts earned</div>
               </div>
             )}
 
             {outcomeSelection === 'changed' && (
-              <div className="p-4 rounded-xl bg-[#F4A830]/10 border border-[#F4A830]/30 text-left space-y-2 animate-fadeIn">
-                <div className="font-bold text-[#F4A830] text-xs flex items-center space-x-1.5">
-                  <span>⚡ Journey Plan Dynamically Re-aligned!</span>
+              <div className="text-left space-y-3 animate-fadeIn">
+                <div className="p-4 rounded-xl bg-[#F4A830]/10 border border-[#F4A830]/30 space-y-2">
+                  <div className="font-bold text-[#F4A830] text-xs">⚡ Situation change detected — AstroPath is adapting your journey.</div>
+                  <div className="text-[11px] text-[#8B95B0]">
+                    <strong className="text-[#F0EDE8]">Original concern:</strong> Transitioning from corporate marketing to AI product strategy
+                  </div>
+                  <div className="text-[11px] text-[#8B95B0]">
+                    <strong className="text-[#F4A830]">New development:</strong> Interview opportunity received — timeline has shifted.
+                  </div>
                 </div>
-                <p className="text-xs text-[#F0EDE8]">
-                  AstroPath has adjusted your 30-day transit timeline. Mercury in Virgo nudges are accelerated to align with your new offer deadline.
-                </p>
+                <div className="bg-[#0A0E1A] border border-[#F4A830]/20 rounded-xl p-4 space-y-3">
+                  <div className="text-[10px] text-[#F4A830] font-bold uppercase tracking-wider">→ Adapted Next 14 Days</div>
+                  {[
+                    { day: "Day 1–3", title: "Interview Preparation", desc: "Structure your narrative around the transition. Document key achievements from Kavita's guidance." },
+                    { day: "Day 4–7", title: "Research & Validation", desc: "Validate role alignment with your stated goals. Prepare your 3 core questions for the interview panel." },
+                    { day: "Day 14", title: "Decision Clarity Review", desc: "Outcome check-in with AstroPath. If clarity is high, commit. If uncertain, consult Kavita before deciding." }
+                  ].map((m, i) => (
+                    <div key={i} className="flex space-x-3 items-start">
+                      <div className="text-[10px] text-[#F4A830] font-mono font-bold whitespace-nowrap pt-0.5">{m.day}</div>
+                      <div>
+                        <div className="text-xs font-bold text-white">{m.title}</div>
+                        <div className="text-[11px] text-[#8B95B0]">{m.desc}</div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+                <button
+                  onClick={() => setStep(7)}
+                  className="w-full py-2.5 rounded-lg bg-[#F4A830] text-[#080B1A] font-bold text-xs hover:opacity-90 transition-all"
+                >
+                  Continue Adapted Journey →
+                </button>
               </div>
             )}
 
