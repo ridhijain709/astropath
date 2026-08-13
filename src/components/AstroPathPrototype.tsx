@@ -13,20 +13,58 @@ export const AstroPathPrototype: React.FC = () => {
   const handleGenerateAI = async () => {
     setIsGeneratingAI(true);
     try {
-      const res = await fetch('/api/generate-journey', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ concern: customConcern, astrologerName: 'Kavita', userName: 'Priya' })
-      });
-      const data = await res.json();
-      if (data.success) {
-        setAiJourney(data.journey);
-        setStep(2);
+      // Direct Gemini API call — works on GitHub Pages (no backend needed)
+      const apiKey = import.meta.env.VITE_GEMINI_API_KEY || '';
+      if (apiKey) {
+        const prompt = `You are an expert Vedic astrologer for AstroLive. A user named Priya just completed a 15-minute consultation with Astrologer Kavita regarding: "${customConcern}".
+Generate a JSON response for a 30-day AstroPath post-consultation journey plan:
+{
+  "summary": "A 2-sentence empathetic professional astrological summary of the consultation.",
+  "keyGuidance": "The core astrological recommendation or transit alignment.",
+  "milestones": [
+    { "day": "Day 1", "title": "Initial Alignment", "description": "Setting intention and reviewing immediate readiness." },
+    { "day": "Day 7", "title": "First Review", "description": "Review of tactical action steps taken." },
+    { "day": "Day 15", "title": "Planetary Gate", "description": "Key transit alignment window opens." },
+    { "day": "Day 30", "title": "Journey Review", "description": "Outcome evaluation and follow-up consultation." }
+  ],
+  "checkInQuestion": "A targeted 45-second micro reflection question for Day 1 specific to this concern.",
+  "planetaryNudge": "A relevant astrological transit alert tailored to this concern. Under 40 words."
+}
+Return ONLY valid JSON without markdown formatting.`;
+
+        const response = await fetch(
+          `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${apiKey}`,
+          {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              contents: [{ parts: [{ text: prompt }] }],
+              generationConfig: { temperature: 0.7, responseMimeType: 'application/json' }
+            })
+          }
+        );
+        const result = await response.json();
+        const text = result.candidates?.[0]?.content?.parts?.[0]?.text || '{}';
+        const journey = JSON.parse(text);
+        setAiJourney(journey);
       } else {
-        setStep(2);
+        // Rich demo fallback — works without API key
+        setAiJourney({
+          summary: `Your concern about "${customConcern}" arrives at a pivotal astrological moment. Saturn in Pisces is calling for deep discernment, while Mercury in Virgo supports practical analysis before any final commitment.`,
+          keyGuidance: "Wait for Saturn to go direct on Aug 22 — this is your optimal decision window. Use the next 9 days for due diligence and information gathering, not final choices.",
+          milestones: [
+            { day: "Day 1", title: "Initial Alignment", description: "Setting your intention and identifying the 3 most important questions to answer before deciding." },
+            { day: "Day 7", title: "First Review", description: "Reviewing information gathered and checking your emotional clarity on the decision." },
+            { day: "Day 15", title: "Planetary Gate", description: "Saturn direct window — the astrological energy shifts favourably for decisive action." },
+            { day: "Day 30", title: "Journey Review", description: "Evaluate the outcome of your decision and book a follow-up consultation with Kavita." }
+          ],
+          checkInQuestion: `On a scale of 1–5, how much clarity do you feel today about your next step regarding: "${customConcern}"?`,
+          planetaryNudge: "☿ Mercury in Virgo — Today favours research and analytical thinking, not final decisions. Gather information and ask precise questions."
+        });
       }
+      setStep(2);
     } catch (err) {
-      console.error(err);
+      console.error('AI generation error:', err);
       setStep(2);
     } finally {
       setIsGeneratingAI(false);
