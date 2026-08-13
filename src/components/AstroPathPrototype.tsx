@@ -6,14 +6,15 @@ export const AstroPathPrototype: React.FC = () => {
   const [sliderValue, setSliderValue] = useState<number>(3);
   const [isShared, setIsShared] = useState<boolean>(false);
   const [isBooked, setIsBooked] = useState<boolean>(false);
-  const [customConcern, setCustomConcern] = useState<string>('Transitioning from corporate marketing to product strategy');
+  const [customConcern, setCustomConcern] = useState<string>('Transitioning from corporate marketing to AI product strategy');
   const [isGeneratingAI, setIsGeneratingAI] = useState<boolean>(false);
   const [aiJourney, setAiJourney] = useState<any>(null);
+  const [outcomeSelection, setOutcomeSelection] = useState<'progress' | 'changed' | 'urgent' | null>(null);
 
   const handleGenerateAI = async () => {
     setIsGeneratingAI(true);
     try {
-      // Direct Gemini API call — works on GitHub Pages (no backend needed)
+      // Direct Gemini API call — works client-side
       const apiKey = import.meta.env.VITE_GEMINI_API_KEY || '';
       if (apiKey) {
         const prompt = `You are an expert Vedic astrologer for AstroLive. A user named Priya just completed a 15-minute consultation with Astrologer Kavita regarding: "${customConcern}".
@@ -48,18 +49,18 @@ Return ONLY valid JSON without markdown formatting.`;
         const journey = JSON.parse(text);
         setAiJourney(journey);
       } else {
-        // Rich demo fallback — works without API key
+        // Rich demo fallback
         setAiJourney({
-          summary: `Your concern about "${customConcern}" arrives at a pivotal astrological moment. Saturn in Pisces is calling for deep discernment, while Mercury in Virgo supports practical analysis before any final commitment.`,
-          keyGuidance: "Wait for Saturn to go direct on Aug 22 — this is your optimal decision window. Use the next 9 days for due diligence and information gathering, not final choices.",
+          summary: `Your concern about "${customConcern}" arrives at a pivotal astrological moment. Saturn in Pisces calls for structured focus, while Mercury in Virgo supports detailed research before final execution.`,
+          keyGuidance: "Wait for Saturn to go direct on Aug 22 — this is your optimal decision window. Use the next 9 days for due diligence, portfolio alignment, and market research.",
           milestones: [
-            { day: "Day 1", title: "Initial Alignment", description: "Setting your intention and identifying the 3 most important questions to answer before deciding." },
-            { day: "Day 7", title: "First Review", description: "Reviewing information gathered and checking your emotional clarity on the decision." },
-            { day: "Day 15", title: "Planetary Gate", description: "Saturn direct window — the astrological energy shifts favourably for decisive action." },
-            { day: "Day 30", title: "Journey Review", description: "Evaluate the outcome of your decision and book a follow-up consultation with Kavita." }
+            { day: "Day 1", title: "Initial Alignment", description: "Setting your intention and identifying the 3 core questions to resolve." },
+            { day: "Day 7", title: "First Review", description: "Evaluating informational interviews and reviewing early feedback." },
+            { day: "Day 15", title: "Planetary Gate", description: "Saturn direct window — energy aligns for decisive transition steps." },
+            { day: "Day 30", title: "Journey Review", description: "Review milestone execution and consult Kavita for the next phase." }
           ],
-          checkInQuestion: `On a scale of 1–5, how much clarity do you feel today about your next step regarding: "${customConcern}"?`,
-          planetaryNudge: "☿ Mercury in Virgo — Today favours research and analytical thinking, not final decisions. Gather information and ask precise questions."
+          checkInQuestion: `On a scale of 1–5, how much clarity do you feel today about taking your next step regarding: "${customConcern}"?`,
+          planetaryNudge: "☿ Mercury in Virgo — Today favours analytical research and portfolio preparation. Focus on clarity before commitment."
         });
       }
       setStep(2);
@@ -90,7 +91,7 @@ Return ONLY valid JSON without markdown formatting.`;
           <div>
             <span className="text-xs text-[#8B95B0] block uppercase tracking-wider">AstroPath Interactive Demo</span>
             <span className="font-heading font-bold text-white text-sm sm:text-base">
-              {step === 1 && 'Step 1: Landing & Custom Concern'}
+              {step === 1 && 'Step 1: Landing & Consultation Context'}
               {step === 2 && 'Step 2: Post-Consultation Summary'}
               {step === 3 && 'Step 3: 30-Day Journey Plan'}
               {step === 4 && 'Step 4: Daily Micro Check-in'}
@@ -131,65 +132,65 @@ Return ONLY valid JSON without markdown formatting.`;
           <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-[#2DD4BF]/10 rounded-full blur-3xl pointer-events-none" />
           
           <div className="relative z-10 max-w-xl mx-auto space-y-6">
-            <span className="inline-block px-3 py-1 rounded-full bg-[#2DD4BF]/15 text-[#2DD4BF] border border-[#2DD4BF]/30 text-xs font-semibold uppercase tracking-wider">
-              AstroLive Exclusive Feature Preview
+            <span className="inline-block px-3.5 py-1.5 rounded-full bg-[#2DD4BF]/15 text-[#2DD4BF] border border-[#2DD4BF]/30 text-xs font-bold uppercase tracking-wider">
+              AI-Assisted • Human-Led Continuity Layer
             </span>
             
             <h1 className="text-3xl sm:text-5xl font-heading font-extrabold tracking-tight text-white leading-tight">
-              Your Cosmic Journey <span className="text-[#2DD4BF]">Does Not End</span> When the Chat Closes.
+              Your Consultation <span className="text-[#2DD4BF]">Doesn&apos;t End</span> When the Chat Closes.
             </h1>
             
             <p className="text-base sm:text-lg text-[#8B95B0] leading-relaxed">
-              Every consultation on AstroLive is a critical life moment. AstroPath transforms your 15-minute chat into an evolving 30-day personalised guidance path with daily check-ins and planetary transits.
+              Personalised by AI. Grounded in your human astrologer&apos;s guidance. AstroPath converts your 15-minute session into a continuous 30-day guidance path that tracks real-world outcomes.
             </p>
 
-            {/* Demo Persona Card & Live Gemini AI Generator */}
-            <div className="bg-[#151C30] border border-[#222E48] rounded-2xl p-5 text-left max-w-lg mx-auto my-6 space-y-4">
+            {/* Demo Persona Card & Personalised Consultation Input */}
+            <div className="bg-[#151C30] border border-[#222E48] rounded-2xl p-5 text-left max-w-lg mx-auto my-6 space-y-4 shadow-lg">
               <div className="flex items-center space-x-3">
                 <div className="w-10 h-10 rounded-full bg-[#F4A830]/20 text-[#F4A830] font-bold flex items-center justify-center font-heading">
                   P
                 </div>
                 <div>
-                  <h4 className="font-bold text-white text-sm">Demo User: Priya (27)</h4>
-                  <span className="text-xs text-[#8B95B0]">Powered by Google Gemini API</span>
+                  <h4 className="font-bold text-white text-sm">User Profile: Priya (27) • Taurus</h4>
+                  <span className="text-xs text-[#8B95B0]">Consulted: Astrologer Kavita (Vedic Expert)</span>
                 </div>
               </div>
               
               <div>
                 <label className="block text-xs font-semibold text-[#8B95B0] mb-1.5 uppercase tracking-wider">
-                  Test Any Custom Life Concern with Gemini AI:
+                  Test Any Consultation Concern:
                 </label>
                 <input
                   type="text"
                   value={customConcern}
                   onChange={(e) => setCustomConcern(e.target.value)}
-                  placeholder="e.g. Relocating to London for tech job in September"
+                  placeholder="e.g. Transitioning from marketing to product strategy"
                   className="w-full px-4 py-2.5 rounded-xl bg-[#080B1A] border border-[#2A3752] text-sm text-white focus:outline-none focus:border-[#2DD4BF]"
                 />
                 
-                {/* Preset Chips */}
-                <div className="flex flex-wrap gap-2 mt-2">
-                  <span className="text-[11px] text-[#8B95B0] self-center mr-1">Try preset:</span>
+                {/* Safe Product Presets */}
+                <div className="flex flex-wrap gap-2 mt-2.5">
+                  <span className="text-[11px] text-[#8B95B0] self-center mr-1">Presets:</span>
                   <button
                     type="button"
-                    onClick={() => setCustomConcern('Transitioning from corporate marketing to AI product strategy')}
+                    onClick={() => setCustomConcern('Transitioning from marketing to AI product strategy')}
                     className="text-xs px-2.5 py-1 rounded-lg bg-[#080B1A] hover:bg-[#1A243B] text-[#2DD4BF] border border-[#2DD4BF]/30 transition-all"
                   >
-                    💼 Career Switch
+                    💼 Career Transition
                   </button>
                   <button
                     type="button"
-                    onClick={() => setCustomConcern('Evaluating marriage compatibility & financial timing for 2027')}
+                    onClick={() => setCustomConcern('Navigating relationship goals & decision readiness')}
                     className="text-xs px-2.5 py-1 rounded-lg bg-[#080B1A] hover:bg-[#1A243B] text-[#F4A830] border border-[#F4A830]/30 transition-all"
                   >
-                    ❤️ Marriage & Finance
+                    ❤️ Relationship Clarity
                   </button>
                   <button
                     type="button"
-                    onClick={() => setCustomConcern('Should I launch my AI startup in Q4 or wait for 2027?')}
+                    onClick={() => setCustomConcern('Evaluating relocation timing & visa interview readiness')}
                     className="text-xs px-2.5 py-1 rounded-lg bg-[#080B1A] hover:bg-[#1A243B] text-[#9333EA] border border-[#9333EA]/30 transition-all"
                   >
-                    🚀 Startup Launch
+                    ✈️ Relocation & Visa
                   </button>
                 </div>
               </div>
@@ -197,10 +198,10 @@ Return ONLY valid JSON without markdown formatting.`;
               <button
                 onClick={handleGenerateAI}
                 disabled={isGeneratingAI}
-                className="w-full py-3 rounded-xl bg-gradient-to-r from-[#2DD4BF] to-[#1FB8A6] text-[#080B1A] font-bold text-sm shadow-lg shadow-[#2DD4BF]/20 hover:scale-[1.01] transition-all flex items-center justify-center space-x-2"
+                className="w-full py-3.5 rounded-xl bg-gradient-to-r from-[#2DD4BF] to-[#1FB8A6] text-[#080B1A] font-bold text-sm shadow-lg shadow-[#2DD4BF]/20 hover:scale-[1.01] transition-all flex items-center justify-center space-x-2"
               >
                 <Bot className="w-4 h-4" />
-                <span>{isGeneratingAI ? 'Generating AI 30-Day Path with Gemini...' : 'Generate AI AstroPath Journey Plan'}</span>
+                <span>{isGeneratingAI ? 'Building Personalised Path with Gemini...' : 'Build My Personalised AstroPath'}</span>
               </button>
             </div>
 
@@ -209,9 +210,15 @@ Return ONLY valid JSON without markdown formatting.`;
                 onClick={() => setStep(2)}
                 className="inline-flex items-center space-x-2 px-6 py-3 rounded-xl bg-[#1E2942] text-[#F0EDE8] border border-[#2A3752] hover:bg-[#25324D] transition-all text-sm font-semibold"
               >
-                <span>Or View Static Demo Flow</span>
+                <span>Or View Interactive Demo Flow</span>
                 <ArrowRight className="w-4 h-4 ml-1" />
               </button>
+            </div>
+
+            {/* Architecture & Ethics Disclaimers */}
+            <div className="pt-4 border-t border-[#1F293D] text-[11px] text-[#8B95B0] space-y-1 max-w-lg mx-auto">
+              <p>📌 <strong>Prototype Architecture Note:</strong> AI generation is demonstrated client-side for the hackathon demo. Production architecture routes requests through a secure server-side endpoint with authentication, rate limiting, and privacy controls.</p>
+              <p>⚖️ <strong>Ethics & Product Safety:</strong> AstroPath provides reflective guidance and post-consultation continuity, not professional medical, legal, or financial advice.</p>
             </div>
           </div>
         </div>
@@ -574,10 +581,10 @@ Return ONLY valid JSON without markdown formatting.`;
       {step === 8 && (
         <div className="bg-[#0F1629] border border-[#1F293D] rounded-3xl p-6 sm:p-10 space-y-8 shadow-xl">
           <div className="text-center max-w-lg mx-auto space-y-2">
-            <span className="text-xs text-[#2DD4BF] uppercase font-bold tracking-wider">Closed-Loop Learning Moat</span>
+            <span className="text-xs text-[#2DD4BF] uppercase font-bold tracking-wider">Closed-Loop Moat & Adaptive Engine</span>
             <h2 className="text-2xl font-heading font-bold text-white">Step 8: Outcome Loop & Adaptive Feedback</h2>
             <p className="text-sm text-[#8B95B0]">
-              Over time, AstroPath converts consultation guidance into verified real-world outcomes — creating a proprietary learning loop that pre-qualifies repeat consultations.
+              AstroPath converts consultation guidance into verified real-world outcomes — adapting your journey dynamically and pre-qualifying follow-up sessions.
             </p>
           </div>
 
@@ -585,30 +592,94 @@ Return ONLY valid JSON without markdown formatting.`;
             <h4 className="font-bold text-white text-sm">"What's changed since your consultation with Kavita?"</h4>
             
             <div className="space-y-3">
-              <div className="p-4 rounded-xl bg-[#080B1A] border border-[#2A3752] flex items-center justify-between">
+              <button
+                type="button"
+                onClick={() => setOutcomeSelection('progress')}
+                className={`w-full text-left p-4 rounded-xl transition-all flex items-center justify-between border ${
+                  outcomeSelection === 'progress'
+                    ? 'bg-[#2DD4BF]/10 border-[#2DD4BF]'
+                    : 'bg-[#080B1A] border-[#2A3752] hover:border-[#2DD4BF]/50'
+                }`}
+              >
                 <div>
-                  <div className="font-bold text-white text-xs">✅ Followed Kavita's advice & took action</div>
+                  <div className="font-bold text-white text-xs">✅ I made progress / followed Kavita&apos;s advice</div>
                   <div className="text-[11px] text-[#8B95B0] mt-0.5">Applied guidance to job research; waiting for Saturn direct</div>
                 </div>
                 <span className="text-xs text-[#2DD4BF] font-mono font-bold">+50 pts</span>
-              </div>
+              </button>
 
-              <div className="p-4 rounded-xl bg-[#080B1A] border border-[#2A3752] flex items-center justify-between">
+              <button
+                type="button"
+                onClick={() => setOutcomeSelection('changed')}
+                className={`w-full text-left p-4 rounded-xl transition-all flex items-center justify-between border ${
+                  outcomeSelection === 'changed'
+                    ? 'bg-[#F4A830]/10 border-[#F4A830]'
+                    : 'bg-[#080B1A] border-[#2A3752] hover:border-[#F4A830]/50'
+                }`}
+              >
                 <div>
-                  <div className="font-bold text-white text-xs">⚡ Something unexpected changed in situation</div>
+                  <div className="font-bold text-white text-xs">⚡ Something unexpected changed in my situation</div>
                   <div className="text-[11px] text-[#8B95B0] mt-0.5">Received a new offer deadline; timeline shifted</div>
                 </div>
                 <span className="text-xs text-[#F4A830] font-mono font-bold">Adapts Plan</span>
-              </div>
+              </button>
 
-              <div className="p-4 rounded-xl bg-[#080B1A] border border-[#2A3752] flex items-center justify-between">
+              <button
+                type="button"
+                onClick={() => setOutcomeSelection('urgent')}
+                className={`w-full text-left p-4 rounded-xl transition-all flex items-center justify-between border ${
+                  outcomeSelection === 'urgent'
+                    ? 'bg-[#9333EA]/10 border-[#9333EA]'
+                    : 'bg-[#080B1A] border-[#2A3752] hover:border-[#9333EA]/50'
+                }`}
+              >
                 <div>
-                  <div className="font-bold text-white text-xs">🚨 Need urgent clarification from Kavita</div>
-                  <div className="text-[11px] text-[#8B95B0] mt-0.5">Book express 10-minute follow-up session</div>
+                  <div className="font-bold text-white text-xs">🚨 I need urgent clarification from Kavita</div>
+                  <div className="text-[11px] text-[#8B95B0] mt-0.5">Book express 10-minute follow-up consultation</div>
                 </div>
                 <span className="text-xs text-[#9333EA] font-mono font-bold">Express Call</span>
-              </div>
+              </button>
             </div>
+
+            {/* Dynamic Adaptive Feedback Box */}
+            {outcomeSelection === 'progress' && (
+              <div className="p-4 rounded-xl bg-[#2DD4BF]/10 border border-[#2DD4BF]/30 text-left space-y-2 animate-fadeIn">
+                <div className="font-bold text-[#2DD4BF] text-xs flex items-center space-x-1.5">
+                  <span>🎉 Milestone Progress Logged!</span>
+                </div>
+                <p className="text-xs text-[#F0EDE8]">
+                  Kavita&apos;s guidance alignment: <strong>Phase 2 portfolio readiness unlocked.</strong> Your consistency score increased to 90%. Next milestone: Saturn direct review on Aug 22.
+                </p>
+              </div>
+            )}
+
+            {outcomeSelection === 'changed' && (
+              <div className="p-4 rounded-xl bg-[#F4A830]/10 border border-[#F4A830]/30 text-left space-y-2 animate-fadeIn">
+                <div className="font-bold text-[#F4A830] text-xs flex items-center space-x-1.5">
+                  <span>⚡ Journey Plan Dynamically Re-aligned!</span>
+                </div>
+                <p className="text-xs text-[#F0EDE8]">
+                  AstroPath has adjusted your 30-day transit timeline. Mercury in Virgo nudges are accelerated to align with your new offer deadline.
+                </p>
+              </div>
+            )}
+
+            {outcomeSelection === 'urgent' && (
+              <div className="p-4 rounded-xl bg-[#9333EA]/10 border border-[#9333EA]/30 text-left space-y-3 animate-fadeIn">
+                <div className="font-bold text-[#C084FC] text-xs flex items-center space-x-1.5">
+                  <span>🚨 Contextual Escalation Triggered</span>
+                </div>
+                <p className="text-xs text-[#F0EDE8]">
+                  Kavita has your updated journey history. A 10-minute priority follow-up window is available before your deadline.
+                </p>
+                <button
+                  onClick={() => setIsBooked(true)}
+                  className="w-full py-2.5 rounded-lg bg-[#9333EA] text-white font-bold text-xs hover:bg-[#7E22CE] transition-all"
+                >
+                  {isBooked ? '✓ Express Consultation Booked!' : 'Book Express Follow-up (₹149)'}
+                </button>
+              </div>
+            )}
           </div>
 
           <div className="flex flex-wrap justify-center gap-4">
