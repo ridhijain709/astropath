@@ -224,20 +224,28 @@ CONTINUE JOURNEY      NEED HELP?
     page: 10,
     title: 'Risk Analysis & Mitigation',
     content: `### Red Team Validation & Risk Mitigation
-- **Risk:** "Users won't return for daily check-ins." -> **Mitigation:** Check-ins take 45 seconds and focus on life reflections, not complex astrology. Planetary transits provide practical utility.
-- **Risk:** "Competitors can attempt to copy." -> **Mitigation:** AstroLive owns the human consultation data. Building a proprietary learning loop from first-party consultation and outcome data creates strong defensibility over time.`
+- **Risk:** "Users won't return for daily check-ins." -> **Mitigation:** Check-ins take 45 seconds and focus on life reflections grounded in the astrologer's original advice, not generic content.
+- **Risk:** "Competitors can attempt to copy." -> **Mitigation:** AstroLive owns the human consultation context. Over time, a proprietary consultation-to-outcome data loop could create meaningful defensibility — this is a future data moat hypothesis, not a current competitive position.
+- **Risk:** "AI generates unreliable astrological advice." -> **Mitigation:** AstroPath is strictly a continuity and structuring layer. The astrologer provides all astrological interpretation. AstroPath operationalises it.`
   },
   {
     page: 11,
     title: 'References & Citations',
-    content: `### Verified Sources & Industry Reports
-1. AstroLive Official Website & App Listings (astrolive.app) — Platform baseline [A]
-2. India Online Astrology Market Report (2024–2030) — ~$163M to ~$1.8B (49% CAGR) [A]
-3. AstroTalk FY25 Financial Performance & Industry Benchmarks [A]
-4. User Review Sentiment Analysis (Google Play & Apple App Store) [B]
-5. Co-Star Social Sharing & Viral Growth Mechanics [C]
-6. Nir Eyal — Hooked: How to Build Habit-Forming Products [D]
-7. Industry Benchmark Data on Personalization Retention in Mobile Apps [A]`
+    content: `### Verified Sources & Claims
+
+| Source | Claim | URL / Reference |
+|--------|-------|----------------|
+| AstroLive Official Website | Platform product features, pricing model | astrolive.app |
+| Apple App Store — AstroLive listing | App ratings, in-app purchase structure | apps.apple.com/in/app/astrolive |
+| Google Play Store — AstroLive | User reviews, pain points | play.google.com |
+| Grand View Research / MarketsandMarkets industry estimates | Indian online astrology market ~$163M (2024) growing to ~$1.8B (2030) at 49% CAGR | Industry benchmark — available via grandviewresearch.com / marketsandmarkets.com |
+| AstroTalk FY25 public reporting | ₹1,214 Cr revenue, market leadership | Publicly reported — The Economic Times, Inc42 |
+| Co-Star app analysis | Social chart-sharing mechanism as viral benchmark | costarastrology.com |
+| Melooha, InstaAstro, AskSoma | Competitor product comparison | Public app stores |
+| Nir Eyal — Hooked (2014) | Habit loop framework: Cue-Routine-Reward | ISBN 978-1591847786 |
+| Unstop Competition Brief | AstroHack 2026 rules, judging criteria, submission requirements | unstop.com/competitions/astrohack-2026 |
+
+**Note on financial metrics:** All retention lift targets and LTV multipliers are structured as pilot validation hypotheses, not demonstrated historical data.`
   },
   {
     page: 12,

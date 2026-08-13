@@ -161,7 +161,7 @@ Return ONLY valid JSON without markdown formatting.`;
             </h1>
             
             <p className="text-base sm:text-lg text-[#8B95B0] leading-relaxed">
-              Personalised by AI. Grounded in your human astrologer&apos;s guidance. AstroPath converts your 15-minute session into a continuous 30-day guidance path that tracks real-world outcomes.
+              Personalised by AI. Grounded in your human astrologer&apos;s guidance. AstroPath converts your 15-minute session into a continuous 30-day guidance path that tracks real-world progress and outcome signals.
             </p>
 
             {/* Demo Persona Card & Personalised Consultation Input */}
@@ -265,9 +265,9 @@ Return ONLY valid JSON without markdown formatting.`;
               <p className="text-xs text-[#8B95B0] mt-2">&ldquo;{aiJourney ? aiJourney.summary : customConcern}&rdquo;</p>
             </div>
             <div className="bg-[#151C30] p-5 rounded-2xl border border-[#1F293D]">
-              <span className="text-xs text-[#8B95B0] block mb-1">Astrologer Ruling</span>
-              <span className="font-semibold text-[#F4A830] text-base">Planetary Alignment</span>
-              <p className="text-xs text-[#8B95B0] mt-2">{aiJourney ? aiJourney.keyGuidance : 'Favorable Jupiter transit supporting leadership growth in the 10th house.'}</p>
+              <span className="text-xs text-[#8B95B0] block mb-1">Astrologer Guidance</span>
+              <span className="font-semibold text-[#F4A830] text-base">Kavita&apos;s Core Advice</span>
+              <p className="text-xs text-[#8B95B0] mt-2">{aiJourney ? aiJourney.keyGuidance : 'Focus on research, portfolio alignment and validation before committing to the transition.'}</p>
             </div>
             <div className="bg-[#151C30] p-5 rounded-2xl border border-[#1F293D]">
               <span className="text-xs text-[#8B95B0] block mb-1">Recommended Action</span>
@@ -279,7 +279,7 @@ Return ONLY valid JSON without markdown formatting.`;
           <div className="bg-gradient-to-r from-[#151C30] to-[#1C1530] p-6 rounded-2xl border border-[#2A3752] flex flex-col sm:flex-row items-center justify-between gap-6">
             <div>
               <h3 className="font-heading font-bold text-white text-lg mb-1">Turn this advice into an active 30-day journey</h3>
-              <p className="text-xs text-[#8B95B0]">AstroPath will automatically schedule check-ins and planetary transit alerts.</p>
+              <p className="text-xs text-[#8B95B0]">AstroPath will automatically schedule daily check-ins and milestone reviews aligned with your astrologer&apos;s guidance.</p>
             </div>
             <button
               onClick={() => setStep(3)}
@@ -344,11 +344,11 @@ Return ONLY valid JSON without markdown formatting.`;
                   </div>
 
                   <div className="bg-[#151C30]/60 p-4 rounded-2xl border border-[#1F293D]">
-                    <span className="text-xs text-[#F4A830] font-bold block mb-1">DAY 15 • ☿ EVENT</span>
-                    <h4 className="font-semibold text-white text-sm mb-1">Saturn Direct</h4>
-                    <p className="text-xs text-[#8B95B0]">Key decision window for job applications.</p>
+                    <span className="text-xs text-[#F4A830] font-bold block mb-1">DAY 15 • REVIEW</span>
+                    <h4 className="font-semibold text-white text-sm mb-1">Decision Review</h4>
+                    <p className="text-xs text-[#8B95B0]">Astrologer-recommended review window — evaluate your research and determine readiness to commit.</p>
                     <div className="mt-3">
-                      <span className="text-xs text-[#F4A830]">Planetary Alert</span>
+                      <span className="text-xs text-[#F4A830]">Astrologer-Provided Timing</span>
                     </div>
                   </div>
 
@@ -371,8 +371,8 @@ Return ONLY valid JSON without markdown formatting.`;
                 ☿
               </div>
               <div>
-                <h4 className="font-bold text-white text-sm">Today&apos;s Planetary Nudge</h4>
-                <p className="text-xs text-[#8B95B0] mt-0.5">{aiJourney ? aiJourney.planetaryNudge : 'Mercury is in practical Virgo — ideal for organizing your CV and drafting professional outreach.'}</p>
+                <h4 className="font-bold text-white text-sm">Today&apos;s Astrologer Reminder</h4>
+                <p className="text-xs text-[#8B95B0] mt-0.5">{aiJourney ? aiJourney.planetaryNudge : 'Kavita\'s guidance for today: Focus on one concrete research step. Clarity comes from action, not waiting.'}</p>
               </div>
             </div>
             <button
