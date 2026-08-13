@@ -17,7 +17,7 @@ import { AstroPathPrototype } from './components/AstroPathPrototype';
 import { ReportViewer } from './components/ReportViewer';
 
 export default function App() {
-  const [activeTab, setActiveTab] = useState<ActiveTab>('warroom');
+  const [activeTab, setActiveTab] = useState<ActiveTab>('prototype');
 
   return (
     <div className="min-h-screen bg-[#080B1A] text-[#F0EDE8] relative overflow-x-hidden">

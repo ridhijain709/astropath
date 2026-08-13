@@ -38,19 +38,6 @@ export const Navbar: React.FC<NavbarProps> = ({ activeTab, setActiveTab }) => {
         {/* Navigation Tabs */}
         <nav className="flex items-center space-x-1 sm:space-x-2">
           <button
-            onClick={() => setActiveTab('warroom')}
-            className={`flex items-center space-x-2 px-3 sm:px-4 py-2 rounded-xl text-sm font-medium transition-all ${
-              activeTab === 'warroom'
-                ? 'bg-[#151C30] text-[#F4A830] border border-[#F4A830]/30 shadow-md shadow-[#F4A830]/10'
-                : 'text-[#8B95B0] hover:text-[#F0EDE8] hover:bg-[#151C30]/50'
-            }`}
-          >
-            <Shield className="w-4 h-4" />
-            <span className="hidden md:inline">Master War Room</span>
-            <span className="md:hidden">War Room</span>
-          </button>
-
-          <button
             onClick={() => setActiveTab('prototype')}
             className={`flex items-center space-x-2 px-3 sm:px-4 py-2 rounded-xl text-sm font-medium transition-all ${
               activeTab === 'prototype'
@@ -58,9 +45,9 @@ export const Navbar: React.FC<NavbarProps> = ({ activeTab, setActiveTab }) => {
                 : 'text-[#8B95B0] hover:text-[#F0EDE8] hover:bg-[#151C30]/50'
             }`}
           >
-            <Sparkles className="w-4 h-4" />
-            <span className="hidden md:inline">AstroPath Prototype</span>
-            <span className="md:hidden">Prototype</span>
+            <Sparkles className="w-4 h-4 text-[#2DD4BF]" />
+            <span className="hidden md:inline font-bold">Product Prototype</span>
+            <span className="md:hidden font-bold">Prototype</span>
           </button>
 
           <button
@@ -72,8 +59,21 @@ export const Navbar: React.FC<NavbarProps> = ({ activeTab, setActiveTab }) => {
             }`}
           >
             <FileText className="w-4 h-4" />
-            <span className="hidden md:inline">12-Page Report & PDF</span>
+            <span className="hidden md:inline">Strategy Report (12-Page)</span>
             <span className="md:hidden">Report</span>
+          </button>
+
+          <button
+            onClick={() => setActiveTab('warroom')}
+            className={`flex items-center space-x-2 px-3 sm:px-4 py-2 rounded-xl text-sm font-medium transition-all ${
+              activeTab === 'warroom'
+                ? 'bg-[#151C30] text-[#F4A830] border border-[#F4A830]/30 shadow-md shadow-[#F4A830]/10'
+                : 'text-[#8B95B0] hover:text-[#F0EDE8] hover:bg-[#151C30]/50'
+            }`}
+          >
+            <Shield className="w-4 h-4" />
+            <span className="hidden md:inline">Teardown & Strategy</span>
+            <span className="md:hidden">Teardown</span>
           </button>
         </nav>
       </div>
