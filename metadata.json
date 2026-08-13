@@ -1,0 +1,6 @@
+{
+  "name": "AstroPath — AstroHack 2026 War Room",
+  "description": "Winning prototype and war room for AstroHack 2026: AstroPath Post-Consultation Journey Layer for AstroLive by Ridhi Jain.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
