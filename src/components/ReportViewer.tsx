@@ -53,8 +53,28 @@ export const ReportViewer: React.FC = () => {
         ))}
       </div>
 
-      {/* Report Document Sheet */}
-      <div className="bg-[#0F1629] border border-[#1F293D] rounded-3xl p-8 sm:p-12 shadow-2xl relative">
+      {/* Print-Only Container: Renders ALL 12 Pages sequentially when printing */}
+      <div className="hidden print:block space-y-12 text-black bg-white p-8">
+        <div className="border-b-2 border-black pb-4 mb-6">
+          <h1 className="text-2xl font-bold">AstroPath: Post-Consultation Journey Layer for AstroLive</h1>
+          <p className="text-xs">AstroHack 2026 Submission Report • Author: Ridhi Jain (BBA 2026) • Solo Participant</p>
+        </div>
+        {REPORT_PAGES.map((p) => (
+          <div key={p.page} className="page-break-after-always space-y-4 pb-8 border-b border-gray-300">
+            <div className="flex justify-between items-center">
+              <span className="text-xs font-bold uppercase text-purple-700">Section {p.page} of 12</span>
+              <span className="text-xs font-mono text-gray-500">AstroPath Report</span>
+            </div>
+            <h2 className="text-xl font-bold text-gray-900">{p.title}</h2>
+            <div className="text-sm leading-relaxed text-gray-800 whitespace-pre-line">
+              {p.content}
+            </div>
+          </div>
+        ))}
+      </div>
+
+      {/* Screen View: Report Document Sheet */}
+      <div className="print:hidden bg-[#0F1629] border border-[#1F293D] rounded-3xl p-8 sm:p-12 shadow-2xl relative">
         <div className="absolute top-6 right-8 text-xs font-mono text-[#8B95B0] bg-[#151C30] px-3 py-1 rounded-full border border-[#1F293D]">
           Page {currentPage} of 12
         </div>
